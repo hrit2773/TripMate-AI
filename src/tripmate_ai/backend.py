@@ -169,8 +169,10 @@ travel_graph=graph.compile(checkpointer=checkpointer)
 def run_travel_agent(user_query: str, thread_id: str | None = None):
     if not thread_id:
         thread_id=f"user_{uuid.uuid4().hex}"
-    config={
-        "configurable":thread_id
+    config = {
+        "configurable": {
+            "thread_id": thread_id
+        }
     }
     result=travel_graph.invoke(
         {
