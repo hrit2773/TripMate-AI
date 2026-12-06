@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f6f8f7">
+
+    <title>TripMate AI | Your Personal Travel Planner</title>
+    <meta name="description" content="Plan your next adventure with TripMate AI. Discover destinations, flights, hotels and personalized itineraries.">
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Markdown rendering and HTML sanitization -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
+
+    <!-- PDF generation -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <script src="/static/script.js" defer></script>
+</head>
+
+<body>
+    <div class="app-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">✦</div>
+                <span>tripmate<span class="brand-ai">ai</span></span>
+            </div>
+
+            <button class="new-trip-btn" id="newChatBtn">
+                <span>＋</span>
+                Start a new trip
+            </button>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">WORKSPACE</p>
+
+                <div class="sidebar-link active">
+                    <span>✧</span>
+                    AI trip planner
+                </div>
+
+                <div class="sidebar-link disabled" id="showSaved">
+                    <span>♡</span>
+                    Saved inspiration
+                    <small>SOON</small>
+                </div>
+            </div>
+
+            <div class="sidebar-promo">
+                <div class="promo-illustration">
+                    <span class="plane">✈</span>
+                    <span class="cloud">☁</span>
+                    <span class="sparkle">✦</span>
+                </div>
+
+                <p class="promo-eyebrow">A BETTER WAY TO GET AWAY</p>
+                <h3>Less planning.<br>More exploring.</h3>
+                <p>Let your next great story start here.</p>
+            </div>
+
+            <div class="sidebar-footer">
+                <div class="avatar">T</div>
+                <div>
+                    <strong>Travel with curiosity</strong>
+                    <small>Your personal trip space</small>
+                </div>
+            </div>
+
+        </aside>
+
+        <!-- Main content -->
+        <main class="main-content">
+
+            <header class="topbar">
+                <div>
+                    <p class="topbar-eyebrow">YOUR PERSONAL TRAVEL ASSISTANT</p>
+                    <h2>Where would you like to go?</h2>
+                </div>
+
+                <div class="topbar-status">
+                    <span class="status-dot"></span>
+                    AI Planner
+                </div>
+            </header>
+
+            <div class="content-area">
+
+                <!-- Welcome screen -->
+                <section class="welcome-section" id="welcome">
+
+                    <div class="hero-content">
+                        <div class="hero-badge">✦ YOUR NEXT ADVENTURE STARTS HERE</div>
+
+                        <h1>
+                            Travel more.<br>
+                            <span>Worry less.</span>
+                        </h1>
+
+                        <p>
+                            Tell us what you're dreaming of. We'll help you
+                            discover destinations, find stays and create
+                            an itinerary worth looking forward to.
+                        </p>
+                    </div>
+
+                    <div class="inspiration-heading">
+                        <h3>Need a little inspiration?</h3>
+                        <span>TRY THESE IDEAS</span>
+                    </div>
+
+                    <div class="inspiration-grid">
+
+                        <button class="inspiration-card" data-prompt="Plan a relaxing 4-day beach vacation in Bali with beautiful stays, local food and a few activities.">
+                            <span class="inspiration-icon">🏝️</span>
+                            <strong>Beach escape</strong>
+                            <small>Relax by the ocean</small>
+                        </button>
+
+                        <button class="inspiration-card" data-prompt="Plan a 5-day cultural trip to Japan covering Tokyo and Kyoto, including hotels, transport and sightseeing.">
+                            <span class="inspiration-icon">🏯</span>
+                            <strong>Cultural journey</strong>
+                            <small>Explore history and culture</small>
+                        </button>
+
+                        <button class="inspiration-card" data-prompt="Plan a 3-day adventure trip to Manali with scenic places, activities, accommodation and a reasonable budget.">
+                            <span class="inspiration-icon">🏔️</span>
+                            <strong>Mountain adventure</strong>
+                            <small>Find your next thrill</small>
+                        </button>
+
+                        <button class="inspiration-card" data-prompt="Plan a romantic 5-day trip to Switzerland with scenic stays, beautiful train journeys and sightseeing.">
+                            <span class="inspiration-icon">🚞</span>
+                            <strong>Romantic getaway</strong>
+                            <small>Make special memories</small>
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <!-- Chat conversation -->
+                <section class="conversation hidden" id="conversation">
+                    <div class="messages" id="messages"></div>
+                </section>
+
+                <!-- PDF Download -->
+                <div class="response-actions hidden" id="responseActions">
+                    <button type="button" id="downloadPdfBtn" class="download-pdf-btn">
+                        <span>↓</span>
+                        Download trip as PDF
+                    </button>
+                </div>
+
+                <!-- Result sections -->
+                <section class="results hidden" id="results">
+
+                    <div class="results-heading">
+                        <div>
+                            <span class="section-eyebrow">YOUR TRAVEL DETAILS</span>
+                            <h2>Trip breakdown</h2>
+                        </div>
+                    </div>
+
+                    <div class="result-card hidden" id="flightCard">
+                        <div class="result-card-header">
+                            <span class="result-icon">✈️</span>
+                            <h3>Flight information</h3>
+                        </div>
+                        <div class="result-content markdown-content" id="flightResults"></div>
+                    </div>
+
+                    <div class="result-card hidden" id="hotelCard">
+                        <div class="result-card-header">
+                            <span class="result-icon">🏨</span>
+                            <h3>Hotel information</h3>
+                        </div>
+                        <div class="result-content markdown-content" id="hotelResults"></div>
+                    </div>
+
+                    <div class="result-card hidden" id="itineraryCard">
+                        <div class="result-card-header">
+                            <span class="result-icon">🗺️</span>
+                            <h3>Your itinerary</h3>
+                        </div>
+                        <div class="result-content markdown-content" id="itineraryResults"></div>
+                    </div>
+
+                </section>
+
+                <!-- Loading indicator -->
+                <div class="loading-indicator hidden" id="loadingIndicator">
+                    <div class="loading-dots">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <p>TripMate is planning your adventure...</p>
+                </div>
+
+                <!-- Input area -->
+                <section class="planner" id="planner">
+
+                    <form id="chatForm">
+
+                        <textarea
+                            id="userInput"
+                            rows="1"
+                            placeholder="Where do you want to go? Tell us about your dream trip..."
+                            required
+                        ></textarea>
+
+                        <div class="input-footer">
+                            <span>✦ Powered by TripMate AI</span>
+
+                            <button type="submit" id="sendBtn">
+                                <span>Plan my trip</span>
+                                <span>➤</span>
+                            </button>
+                        </div>
+
+                    </form>
+
+                    <p class="planner-disclaimer">
+                        TripMate AI can make mistakes. Verify important travel details before booking.
+                    </p>
+
+                </section>
+
+                <div class="usage-line" id="usageLine"></div>
+
+            </div>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
